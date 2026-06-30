@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LM-калькулятор v0.1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <p class="eyebrow">Ladna Marka / LM</p>
+      <h1>LM-калькулятор v0.1</h1>
+      <p class="hero__text">Локальный калькулятор стоимости дизайн-проектов: без сервера, базы данных и внешних зависимостей.</p>
+    </section>
+
+    <section class="card calculator-card" aria-labelledby="calculator-title">
+      <div class="section-heading">
+        <h2 id="calculator-title">Параметры проекта</h2>
+        <p>Заполните поля и нажмите «Рассчитать».</p>
+      </div>
+
+      <form id="calculatorForm" class="calculator-form">
+        <label class="field field--wide" for="projectName">
+          <span>Название проекта</span>
+          <input id="projectName" name="projectName" type="text" placeholder="Например: Clario / Marketplace cards">
+        </label>
+
+        <label class="field" for="serviceType">
+          <span>Тип услуги</span>
+          <select id="serviceType" name="serviceType">
+            <option>Главная карточка товара</option>
+            <option>Полный комплект карточек для 1 SKU</option>
+            <option>Упаковка 1 SKU</option>
+            <option>Адаптация SKU</option>
+            <option>Препресс</option>
+            <option>Marketplace Visual Audit</option>
+            <option>Launch Kit</option>
+          </select>
+        </label>
+
+        <label class="field" for="skuCount">
+          <span>Количество SKU</span>
+          <input id="skuCount" name="skuCount" type="number" min="1" value="1">
+        </label>
+
+        <label class="field" for="extraSkuCount">
+          <span>Количество дополнительных SKU</span>
+          <input id="extraSkuCount" name="extraSkuCount" type="number" min="0" value="0">
+        </label>
+
+        <label class="field" for="complexity">
+          <span>Сложность</span>
+          <select id="complexity" name="complexity">
+            <option>Basic</option>
+            <option selected>Standard</option>
+            <option>Premium</option>
+          </select>
+        </label>
+
+        <label class="field" for="urgency">
+          <span>Срочность</span>
+          <select id="urgency" name="urgency">
+            <option selected>Обычная</option>
+            <option>Срочная</option>
+            <option>Очень срочная</option>
+          </select>
+        </label>
+
+        <label class="field" for="clientFormat">
+          <span>Формат клиента</span>
+          <select id="clientFormat" name="clientFormat">
+            <option>Прямой клиент</option>
+            <option>Агентство white-label</option>
+          </select>
+        </label>
+
+        <label class="field" for="currency">
+          <span>Валюта</span>
+          <select id="currency" name="currency">
+            <option>USD</option>
+            <option>RUB</option>
+          </select>
+        </label>
+
+        <label class="field field--wide" for="comment">
+          <span>Комментарий</span>
+          <textarea id="comment" name="comment" rows="4" placeholder="Дополнительные вводные, ограничения или пожелания"></textarea>
+        </label>
+
+        <div class="actions field--wide">
+          <button type="submit" class="button button--primary">Рассчитать</button>
+          <button type="button" id="resetButton" class="button button--secondary">Сбросить</button>
+          <button type="button" id="copyButton" class="button button--ghost" disabled>Скопировать текст для КП</button>
+        </div>
+        <p id="copyMessage" class="copy-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="result" class="card result-card" hidden aria-live="polite"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
